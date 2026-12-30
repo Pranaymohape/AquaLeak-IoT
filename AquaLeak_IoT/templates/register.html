@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Account • AquaLeak Locator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='auth.css') }}" />
+</head>
+<body class="auth-body">
+  <main class="auth-card">
+    <!-- Left Dark Navy Brand & Steps Panel -->
+    <aside class="auth-side">
+      <div>
+        <div class="brand">
+          <div class="brand-icon" aria-hidden="true">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+              <path d="M12 2.5C12 2.5 5.5 9.8 5.5 14.5C5.5 18.09 8.41 21 12 21C15.59 21 18.5 18.09 18.5 14.5C18.5 9.8 12 2.5 12 2.5Z" fill="#38bdf8" fill-opacity="0.25" stroke="#38bdf8" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M9.5 15.2C9.5 16.58 10.62 17.7 12 17.7" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="brand-title">AquaLeak Locator</div>
+            <div class="brand-sub">Smart Water Pipeline Leak Detection</div>
+          </div>
+        </div>
+
+        <ul class="step-list" id="stepList">
+          <li class="step-item active" data-step="1">
+            <span class="step-dot">1</span>
+            <span>Account Info</span>
+          </li>
+          <li class="step-item" data-step="2">
+            <span class="step-dot">2</span>
+            <span>Email OTP Verify</span>
+          </li>
+          <li class="step-item" data-step="3">
+            <span class="step-dot">3</span>
+            <span>Set Password</span>
+          </li>
+        </ul>
+      </div>
+
+      <p class="side-footer">
+        IoT &amp; ML powered water loss monitoring with secure Email OTP verification.
+      </p>
+    </aside>
+
+    <!-- Right Form Panel -->
+    <section class="auth-main">
+      <h1 class="auth-heading">Create Account</h1>
+      <p class="auth-desc">Register with Email OTP Verification</p>
+
+      <div id="alertBox" class="alert-box {% if error %}show error{% endif %}" role="alert">
+        {{ error or '' }}
+      </div>
+
+      <form id="registerForm" method="POST" action="{{ url_for('register') }}" novalidate>
+        <!-- Step 1: Full Name & Email -->
+        <div class="field">
+          <label for="name">Full Name</label>
+          <div class="input-wrap">
+            <input type="text" id="name" name="name" placeholder="Enter your full name" required />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="email">Email Address</label>
+          <div class="input-row">
+            <div class="input-wrap">
+              <input type="email" id="email" name="email" placeholder="you@example.com" required />
+            </div>
+            <button type="button" id="sendOtpBtn" class="btn-inline">Send OTP</button>
+          </div>
+        </div>
+
+        <!-- Step 2: 6-Digit OTP Verification -->
+        <div id="otpPanel" class="otp-panel hidden">
+          <div class="otp-header">
+            <span class="otp-title">Enter 6-Digit OTP</span>
+            <span id="verifiedBadge" class="verified-badge">✓ OTP Verified</span>
+          </div>
+
+          <div class="otp-controls">
+            <div class="otp-boxes" id="otpBoxes">
+              <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
+              <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
+              <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
+              <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 4" />
+              <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 5" />
+              <input class="otp-digit" type="text" inputmode="numeric" maxlength="1" aria-label="Digit 6" />
+            </div>
+            <button type="button" id="verifyOtpBtn" class="btn-inline">Verify OTP</button>
+          </div>
+
+          <div class="otp-meta">
+            <span id="otpTimerText">OTP valid for 5 minutes</span>
+            <button type="button" id="resendOtpBtn" class="resend-link" disabled>Resend OTP</button>
+          </div>
+        </div>
+
+        <!-- Step 3: Password & Confirm Password -->
+        <div id="pwdSection" class="pwd-section locked">
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="input-wrap has-toggle">
+              <input type="password" id="password" name="password" placeholder="Minimum 6 characters" minlength="6" disabled required />
+              <button type="button" class="toggle-pwd" data-target="password">Show</button>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="confirm_password">Confirm Password</label>
+            <div class="input-wrap has-toggle">
+              <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter your password" minlength="6" disabled required />
+              <button type="button" class="toggle-pwd" data-target="confirm_password">Show</button>
+            </div>
+            <div id="matchHint" class="hint">Verify email OTP first to unlock password fields.</div>
+          </div>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-primary" disabled>Create Account</button>
+      </form>
+
+      <div class="auth-footer">
+        Already have an account? <a href="{{ url_for('login') }}">Sign In</a>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PURPOSE = "register";
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const sendOtpBtn = document.getElementById("sendOtpBtn");
+    const otpPanel = document.getElementById("otpPanel");
+    const otpDigits = Array.from(document.querySelectorAll(".otp-digit"));
+    const verifyOtpBtn = document.getElementById("verifyOtpBtn");
+    const resendOtpBtn = document.getElementById("resendOtpBtn");
+    const verifiedBadge = document.getElementById("verifiedBadge");
+    const otpTimerText = document.getElementById("otpTimerText");
+    const pwdSection = document.getElementById("pwdSection");
+    const pwdInput = document.getElementById("password");
+    const confirmInput = document.getElementById("confirm_password");
+    const matchHint = document.getElementById("matchHint");
+    const submitBtn = document.getElementById("submitBtn");
+    const alertBox = document.getElementById("alertBox");
+
+    let otpVerified = false;
+    let resendTimer = null;
+
+    function showAlert(msg, type = "error") {
+      alertBox.textContent = msg;
+      alertBox.className = `alert-box show ${type}`;
+    }
+
+    function setStep(activeStep) {
+      document.querySelectorAll(".step-item").forEach((el) => {
+        const s = Number(el.dataset.step);
+        const dot = el.querySelector(".step-dot");
+        el.classList.remove("active", "done");
+        if (s < activeStep) {
+          el.classList.add("done");
+          dot.textContent = "✓";
+        } else if (s === activeStep) {
+          el.classList.add("active");
+          dot.textContent = String(s);
+        } else {
+          dot.textContent = String(s);
+        }
+      });
+    }
+
+    function startResendCooldown(seconds = 60) {
+      let left = seconds;
+      resendOtpBtn.disabled = true;
+      clearInterval(resendTimer);
+      resendTimer = setInterval(() => {
+        left--;
+        if (left <= 0) {
+          clearInterval(resendTimer);
+          resendOtpBtn.disabled = false;
+          resendOtpBtn.textContent = "Resend OTP";
+        } else {
+          resendOtpBtn.textContent = `Resend in ${left}s`;
+        }
+      }, 1000);
+    }
+
+    async function sendOtp() {
+      const name = nameInput.value.trim();
+      const email = emailInput.value.trim().toLowerCase();
+      if (!name) return showAlert("Please enter your full name first.");
+      if (!email || !email.includes("@")) return showAlert("Please enter a valid email address.");
+
+      sendOtpBtn.disabled = true;
+      sendOtpBtn.textContent = "Sending...";
+      try {
+        const res = await fetch("/api/send-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, name, purpose: PURPOSE }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showAlert(data.message || "Could not send OTP.");
+        } else {
+          otpPanel.classList.remove("hidden");
+          setStep(2);
+          showAlert(data.message || "OTP sent to your email.", "success");
+          otpDigits[0].focus();
+          startResendCooldown(60);
+        }
+      } catch (err) {
+        showAlert("Network error. Please try again.");
+      } finally {
+        sendOtpBtn.disabled = false;
+        sendOtpBtn.textContent = "Send OTP";
+      }
+    }
+
+    sendOtpBtn.addEventListener("click", sendOtp);
+    resendOtpBtn.addEventListener("click", sendOtp);
+
+    // OTP boxes auto-focus & paste support
+    otpDigits.forEach((box, idx) => {
+      box.addEventListener("input", () => {
+        box.value = box.value.replace(/\D/g, "").slice(-1);
+        if (box.value && idx < otpDigits.length - 1) {
+          otpDigits[idx + 1].focus();
+        }
+      });
+      box.addEventListener("keydown", (e) => {
+        if (e.key === "Backspace" && !box.value && idx > 0) {
+          otpDigits[idx - 1].focus();
+        }
+      });
+      box.addEventListener("paste", (e) => {
+        e.preventDefault();
+        const text = (e.clipboardData.getData("text") || "").replace(/\D/g, "").slice(0, 6);
+        text.split("").forEach((ch, i) => {
+          if (otpDigits[i]) otpDigits[i].value = ch;
+        });
+        const nextIdx = Math.min(text.length, otpDigits.length - 1);
+        otpDigits[nextIdx].focus();
+      });
+    });
+
+    verifyOtpBtn.addEventListener("click", async () => {
+      const email = emailInput.value.trim().toLowerCase();
+      const otp = otpDigits.map((d) => d.value).join("");
+      if (otp.length !== 6) return showAlert("Please enter the full 6-digit OTP.");
+
+      verifyOtpBtn.disabled = true;
+      verifyOtpBtn.textContent = "Verifying...";
+      try {
+        const res = await fetch("/api/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, otp, purpose: PURPOSE }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          showAlert(data.message || "Invalid or expired OTP.");
+          verifyOtpBtn.disabled = false;
+          verifyOtpBtn.textContent = "Verify OTP";
+        } else {
+          otpVerified = true;
+          clearInterval(resendTimer);
+          verifiedBadge.classList.add("show");
+          otpTimerText.textContent = "Email verified successfully";
+          resendOtpBtn.style.display = "none";
+          verifyOtpBtn.style.display = "none";
+          otpDigits.forEach((d) => (d.disabled = true));
+          emailInput.readOnly = true;
+          sendOtpBtn.disabled = true;
+
+          pwdSection.classList.remove("locked");
+          pwdInput.disabled = false;
+          confirmInput.disabled = false;
+          matchHint.textContent = "Enter a password (minimum 6 characters).";
+          setStep(3);
+          showAlert("Email verified! Now set your password.", "success");
+          pwdInput.focus();
+        }
+      } catch (err) {
+        showAlert("Network error. Please try again.");
+        verifyOtpBtn.disabled = false;
+        verifyOtpBtn.textContent = "Verify OTP";
+      }
+    });
+
+    function checkPasswords() {
+      const p1 = pwdInput.value;
+      const p2 = confirmInput.value;
+      if (!otpVerified) {
+        submitBtn.disabled = true;
+        return;
+      }
+      if (p1.length < 6) {
+        matchHint.textContent = "Password must be at least 6 characters.";
+        matchHint.className = "hint";
+        submitBtn.disabled = true;
+      } else if (p2.length === 0) {
+        matchHint.textContent = "Please confirm your password.";
+        matchHint.className = "hint";
+        submitBtn.disabled = true;
+      } else if (p1 !== p2) {
+        matchHint.textContent = "Passwords do not match.";
+        matchHint.className = "hint bad";
+        submitBtn.disabled = true;
+      } else {
+        matchHint.textContent = "✓ Passwords match.";
+        matchHint.className = "hint ok";
+        submitBtn.disabled = false;
+      }
+    }
+
+    pwdInput.addEventListener("input", checkPasswords);
+    confirmInput.addEventListener("input", checkPasswords);
+
+    document.querySelectorAll(".toggle-pwd").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const target = document.getElementById(btn.dataset.target);
+        const isPwd = target.type === "password";
+        target.type = isPwd ? "text" : "password";
+        btn.textContent = isPwd ? "Hide" : "Show";
+      });
+    });
+  </script>
+</body>
+</html>
