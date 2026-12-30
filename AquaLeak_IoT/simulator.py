@@ -1,7 +1,7 @@
 import time
 import requests
 
-API_URL = "http://127.0.0.1:5000/api/sensor-data"
+API_URL = "https://aqualeak-iot.onrender.com//api/sensor-data"
 
 # Fakt 3 fixed readings: Normal, Minor Leak, Major Leak
 readings = [
