@@ -1,0 +1,240 @@
+{% extends "base.html" %}
+{% block content %}
+
+<style>
+  .about-hero {
+    background: linear-gradient(135deg, #0f172a, #1d4ed8);
+    color: #ffffff;
+    border-radius: 18px;
+    padding: 36px 32px;
+    margin-bottom: 22px;
+    box-shadow: 0 12px 30px rgba(15, 23, 42, 0.14);
+    animation: fadeUp 0.55s ease both;
+  }
+  .doc-badge {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.16);
+    color: #e0f2fe;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 999px;
+    margin-bottom: 12px;
+  }
+  .stat-tile {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    animation: fadeUp 0.55s ease both;
+  }
+  .stat-tile:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 26px rgba(37, 99, 235, 0.12);
+  }
+  .stat-num {
+    font-size: 28px;
+    font-weight: 800;
+    color: #2563eb;
+    line-height: 1.1;
+  }
+  .workflow-step {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 20px;
+    height: 100%;
+    position: relative;
+    transition: transform 0.22s ease, border-color 0.22s ease;
+    animation: fadeUp 0.6s ease both;
+  }
+  .workflow-step:hover {
+    transform: translateY(-3px);
+    border-color: #3b82f6;
+  }
+  .step-circle {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: #2563eb;
+    color: #fff;
+    font-weight: 800;
+    font-size: 14px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 12px;
+  }
+  .tech-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: #eff6ff;
+    color: #1e40af;
+    border: 1px solid #bfdbfe;
+    font-size: 13px;
+    font-weight: 600;
+    transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
+  }
+  .tech-pill:hover {
+    background: #2563eb;
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+  .team-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    padding: 18px;
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .team-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px rgba(15, 23, 42, 0.08);
+  }
+</style>
+
+<!-- 1. Hero Header -->
+<section class="about-hero">
+  <span class="doc-badge">Project Documentation</span>
+  <h2 class="fw-bold mb-2">About AquaLeak Locator</h2>
+  <p class="mb-0 opacity-75" style="max-width: 720px;">
+    An end-to-end IoT and Machine Learning web platform designed to monitor live water pipeline flow rates, detect leakage automatically, estimate water loss, and alert operators in real time.
+  </p>
+</section>
+
+<!-- 2. Project Overview -->
+<div class="ui-card mb-4">
+  <h5 class="fw-bold mb-2">Project Overview</h5>
+  <p class="text-secondary mb-0">
+    <strong>AquaLeak Locator</strong> bridges the gap between physical pipeline monitoring and intelligent cloud analytics. By comparing live readings from two flow sensors — <strong>Inlet (S1)</strong> and <strong>Outlet (S2)</strong> — the system detects water loss in the monitored pipe section, classifies severity into <strong>Normal</strong>, <strong>Minor Leak</strong>, and <strong>Major Leak</strong>, visualizes live trends on Chart.js graphs, and logs every event persistently inside <strong>Supabase PostgreSQL</strong>.
+  </p>
+</div>
+
+<!-- 3. Dataset Information (4 Animated Stat Cards) -->
+<h5 class="fw-bold mb-3">Dataset Information</h5>
+<div class="row g-3 mb-4">
+  <div class="col-6 col-md-3">
+    <div class="stat-tile">
+      <div class="stat-num">{{ metrics.dataset_rows or 2000 }}</div>
+      <div class="small text-muted fw-semibold mt-1">Total Flow Records</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-tile" style="animation-delay:0.08s;">
+      <div class="stat-num">2</div>
+      <div class="small text-muted fw-semibold mt-1">Flow Sensors (S1 &amp; S2)</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-tile" style="animation-delay:0.16s;">
+      <div class="stat-num">3</div>
+      <div class="small text-muted fw-semibold mt-1">Leak Severity Classes</div>
+    </div>
+  </div>
+  <div class="col-6 col-md-3">
+    <div class="stat-tile" style="animation-delay:0.24s;">
+      <div class="stat-num">4</div>
+      <div class="small text-muted fw-semibold mt-1">ML Input Features</div>
+    </div>
+  </div>
+</div>
+
+<!-- 4. Machine Learning Model -->
+<div class="ui-card mb-4">
+  <h5 class="fw-bold mb-2">Machine Learning Model</h5>
+  <p class="text-secondary small mb-3">
+    The core detector is a trained Scikit-Learn classification model stored as <code>model/flow_model.pkl</code> alongside live evaluation metrics in <code>model/metrics.json</code>.
+  </p>
+  <ul class="text-secondary small mb-0">
+    <li class="mb-2"><strong>Sensor &amp; Derived Features:</strong> Uses real-time <code>inlet_lpm</code> (S1), <code>outlet_lpm</code> (S2), <code>water_loss_lpm</code> (S1 − S2), and <code>loss_ratio_pct</code> (percentage loss to adapt across pump speed variations).</li>
+    <li class="mb-2"><strong>Data Cleaning &amp; Split:</strong> Removes duplicate, missing, and negative values prior to an 80/20 stratified train-test split.</li>
+    <li><strong>Multi-Model Comparison:</strong> Compares <em>Decision Tree</em>, <em>Random Forest</em>, and <em>Gradient Boosting</em> classifiers and automatically deploys the highest-accuracy model.</li>
+  </ul>
+</div>
+
+<!-- 5. System Workflow (3 Steps) -->
+<h5 class="fw-bold mb-3">🔄 System &amp; Machine Learning Workflow</h5>
+<div class="row g-3 mb-4">
+  <div class="col-md-4">
+    <div class="workflow-step">
+      <div class="step-circle">1</div>
+      <h6 class="fw-bold">ESP32 &amp; Flow Sensors</h6>
+      <p class="small text-muted mb-0">Reads water flow from Inlet (S1) and Outlet (S2) sensors via a 5V→3.3V Logic Level Converter and sends JSON data over Wi-Fi (or <code>simulator.py</code> for testing).</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="workflow-step" style="animation-delay:0.1s;">
+      <div class="step-circle">2</div>
+      <h6 class="fw-bold">Flask API &amp; ML Inference</h6>
+      <p class="small text-muted mb-0"><code>POST /api/sensor-data</code> validates readings, runs <code>flow_model.pkl</code>, classifies leak severity with confidence %, and stores logs in Supabase PostgreSQL.</p>
+    </div>
+  </div>
+  <div class="col-md-4">
+    <div class="workflow-step" style="animation-delay:0.2s;">
+      <div class="step-circle">3</div>
+      <h6 class="fw-bold">Live Dashboard &amp; Alerts</h6>
+      <p class="small text-muted mb-0">Auto-updating Chart.js graphs, animated SVG pipeline section map, detection history table with Resolve actions, and secure operator authentication.</p>
+    </div>
+  </div>
+</div>
+
+<!-- 6. Technologies Used -->
+<div class="ui-card mb-4">
+  <h5 class="fw-bold mb-3">🛠️ Technologies Used</h5>
+  <div class="d-flex flex-wrap gap-2">
+    <span class="tech-pill">HTML5</span>
+    <span class="tech-pill">CSS3</span>
+    <span class="tech-pill">JavaScript ES6</span>
+    <span class="tech-pill">Bootstrap 5.3</span>
+    <span class="tech-pill">Chart.js</span>
+    <span class="tech-pill">Python 3</span>
+    <span class="tech-pill">Flask</span>
+    <span class="tech-pill">Scikit-Learn</span>
+    <span class="tech-pill">Joblib</span>
+    <span class="tech-pill">Supabase PostgreSQL</span>
+    <span class="tech-pill">ESP32</span>
+    <span class="tech-pill">Arduino C++</span>
+    <span class="tech-pill">Render</span>
+    <span class="tech-pill">Git &amp; GitHub</span>
+  </div>
+</div>
+
+<!-- 7. Team / Developer Section (Edit with your real group names!) -->
+<div class="ui-card mb-4">
+  <h5 class="fw-bold mb-3">Project Team</h5>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <div class="team-card h-100">
+        <div class="fw-bold">Pranay Mohape</div>
+        <div class="small text-muted">Diploma in IT • ML &amp; Backend</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="team-card h-100">
+        <div class="fw-bold">Pranay Mohape</div>
+        <div class="small text-muted">Diploma in IT • Frontend &amp; UI</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="team-card h-100">
+        <div class="fw-bold">Pranay Mohape</div>
+        <div class="small text-muted">Diploma in IT • IoT Hardware &amp; Docs</div>
+      </div>
+    </div>
+    <div class="col-md-6">
+      <div class="team-card h-100">
+        <div class="fw-bold">Pranay Mohape</div>
+        <div class="small text-muted">Diploma in IT • ML &amp; Backend</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+ 

@@ -1,0 +1,397 @@
+:root {
+  --sidebar: #0f172a;
+  --sidebar-hover: #1e293b;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --blue: #2563eb;
+  --green: #16a34a;
+  --amber: #d97706;
+  --red: #dc2626;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: var(--bg);
+  color: #0f172a;
+  margin: 0;
+}
+
+.app-shell { display: flex; min-height: 100vh; }
+
+/* Sidebar */
+.sidebar {
+  width: 245px;
+  background: var(--sidebar);
+  color: #e2e8f0;
+  padding: 22px 16px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  animation: slideLeft 0.45s ease both;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  margin-bottom: 18px;
+}
+
+.brand-badge {
+  width: 38px; height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+  display: grid; place-items: center;
+  font-size: 18px;
+}
+
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; margin-bottom: 5px;
+  border-radius: 10px; color: #cbd5e1;
+  text-decoration: none; font-size: 14px; font-weight: 500;
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+}
+.nav-item:hover { background: var(--sidebar-hover); color: #fff; transform: translateX(4px); }
+.nav-item.active { background: rgba(37,99,235,0.22); color: #60a5fa; border-left: 3px solid #3b82f6; }
+
+.online-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: #22c55e; display: inline-block;
+  animation: greenPulse 2s infinite;
+}
+
+/* Main */
+.main-area { flex: 1; padding: 24px 28px; overflow-x: hidden; }
+
+.ui-card {
+  background: var(--card);
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 4px 18px rgba(15,23,42,0.04);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fadeUp 0.5s ease both;
+}
+.ui-card:hover { transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15,23,42,0.07); }
+
+/* SVG Pipeline Animations */
+.pipe-flow { stroke-dasharray: 10 10; animation: flowMove 1s linear infinite; }
+.pulse-ring { transform-box: fill-box; transform-origin: center; animation: leakPulse 1.4s ease-out infinite; }
+
+.map-box {
+  background: #f8fafc;
+  background-image:
+    linear-gradient(to right, #e2e8f0 1px, transparent 1px),
+    linear-gradient(to bottom, #e2e8f0 1px, transparent 1px);
+  background-size: 24px 24px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px;
+}
+
+/* Login */
+.login-bg {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #0f172a, #1e3a8a);
+}
+.login-card {
+  width: 100%; max-width: 400px;
+  background: #fff; padding: 32px;
+  border-radius: 18px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.28);
+  animation: fadeUp 0.5s ease both;
+}
+
+/* Keyframes */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideLeft { from { opacity: 0; transform: translateX(-22px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes flowMove { to { stroke-dashoffset: -40; } }
+@keyframes leakPulse { 0% { transform: scale(1); opacity: 0.85; } 100% { transform: scale(2.5); opacity: 0; } }
+@keyframes greenPulse {
+  0% { box-shadow: 0 0 0 0 rgba(34,197,94,0.7); }
+  70% { box-shadow: 0 0 0 7px rgba(34,197,94,0); }
+  100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); }
+}
+
+@media (max-width: 900px) {
+  .app-shell { flex-direction: column; }
+  .sidebar { width: 100%; }
+}
+
+/* ================= GLASSMORPHISM TOP NAVBAR ================= */
+.glass-navbar {
+  background: rgba(15, 23, 42, 0.82);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 8px 28px rgba(15, 23, 42, 0.18);
+  padding: 10px 0;
+  z-index: 1030;
+}
+
+.glass-navbar .brand-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #0ea5e9);
+  display: grid;
+  place-items: center;
+  font-size: 17px;
+  box-shadow: 0 4px 12px rgba(14, 165, 233, 0.35);
+}
+
+.glass-link {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  color: rgba(226, 232, 240, 0.88);
+  text-decoration: none;
+  font-size: 13.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+.glass-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.glass-link.active {
+  background: rgba(56, 189, 248, 0.2);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.glass-logout {
+  border-color: rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  font-weight: 500;
+}
+
+.glass-toggler {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
+  padding: 6px 10px;
+}
+
+/* Main Area Responsive Layout */
+.main-area {
+  max-width: 1380px;
+  margin: 0 auto;
+  overflow-x: hidden;
+}
+
+/* Mobile Menu Polish */
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    margin-top: 12px;
+    padding: 12px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.94);
+    border: 1px solid rgba(148, 163, 184, 0.18);
+  }
+  .nav-user-bar {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    margin-top: 8px;
+  }
+  .ui-card {
+    padding: 16px;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .main-area {
+    padding-left: 12px !important;
+    padding-right: 12px !important;
+  }
+}
+
+/* ================= EMERALD GREEN THEME OVERRIDE ================= */
+:root {
+  --bg: #f0fdf8;
+  --blue: #059669;
+  --primary-green: #059669;
+  --primary-green-dark: #047857;
+  --mint-glow: #34d399;
+}
+
+/* Soft Fresh Background */
+body {
+  background: linear-gradient(180deg, #ecfdf5 0%, #f1f5f9 100%);
+}
+
+/* Glassmorphism Navbar — Deep Emerald Glass */
+.glass-navbar {
+  background: rgba(6, 44, 38, 0.86) !important;
+  border-bottom: 1px solid rgba(52, 211, 153, 0.25) !important;
+  box-shadow: 0 8px 28px rgba(4, 47, 46, 0.22) !important;
+}
+
+.glass-navbar .brand-badge {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4) !important;
+}
+
+.glass-link.active {
+  background: rgba(16, 185, 129, 0.22) !important;
+  color: #6ee7b7 !important;
+  border: 1px solid rgba(52, 211, 153, 0.4) !important;
+}
+
+@media (max-width: 991.98px) {
+  .navbar-collapse {
+    background: rgba(6, 44, 38, 0.96) !important;
+    border: 1px solid rgba(52, 211, 153, 0.22) !important;
+  }
+}
+
+/* Login / Register / Forgot Password Background */
+.login-bg {
+  background: radial-gradient(circle at top center, #065f46 0%, #042f2e 55%, #022c22 100%) !important;
+}
+
+/* Primary Buttons (Sign In, Create Account, Update Password) */
+.btn-primary {
+  background: linear-gradient(135deg, #10b981, #059669) !important;
+  border-color: #059669 !important;
+  box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background: linear-gradient(135deg, #059669, #047857) !important;
+  border-color: #047857 !important;
+}
+
+/* Input Focus Ring & Links */
+.form-control:focus,
+.form-select:focus {
+  border-color: #10b981 !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18) !important;
+}
+
+.login-card a {
+  color: #059669 !important;
+}
+
+.login-card a:hover {
+  color: #047857 !important;
+}
+
+
+
+/* ================= GLOBAL DARK EMERALD FOOTER ================= */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-area {
+  flex: 1 0 auto;
+  width: 100%;
+}
+
+.aqua-footer {
+  background: #061814;
+  border-top: 1px solid rgba(52, 211, 153, 0.28);
+  color: #94a3b8;
+  margin-top: 24px;
+}
+
+.aqua-footer-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.footer-brand-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #10b981;
+  margin-bottom: 6px;
+}
+
+.footer-brand-desc {
+  max-width: 420px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: #94a3b8;
+}
+
+.footer-links-col {
+  text-align: right;
+}
+
+.footer-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 18px;
+  margin-bottom: 8px;
+}
+
+.footer-nav a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 600;
+  transition: color 0.2s ease;
+}
+
+.footer-nav a:hover {
+  color: #34d399;
+}
+
+.footer-copy {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+.footer-copy strong {
+  color: #f1f5f9;
+}
+
+@media (max-width: 767.98px) {
+  .aqua-footer-inner {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+  .footer-brand-desc {
+    margin: 0 auto;
+  }
+  .footer-links-col {
+    text-align: center;
+  }
+  .footer-nav {
+    justify-content: center;
+    gap: 14px;
+  }
+}
